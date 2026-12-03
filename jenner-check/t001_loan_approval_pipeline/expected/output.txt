@@ -1,0 +1,229 @@
+                                 Data dictionary of the dataset - LIB67389.TRAINING_DS                                 1
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        LIB67389.TRAINING_DS    Observations          70
+                         Member Type          DATA                    Variables             13
+                         Engine               PARQUET                 Indexes               0
+                         Created              12/03/2026 05:02:21     Deleted Observations  0
+                         Last Modified        12/03/2026 05:02:21     Compressed            NO
+                         Protection                                   Sorted                NO
+                         Data Set Type
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                       Filename           ././training_ds.parquet
+                                       Release Created    1.5.133
+                                       Host Created       LINUX
+                                       Inode Number       10645747
+                                       Access Permission  rw-r--r--
+                                       File Size (bytes)  11156
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                        #    Variable                Type    Len
+
+                                        9    CANDIDATE_INCOME        Num       8
+                                        5    EMPLOYMENT              Char      4
+                                        8    FAMILY_MEMBERS          Char      4
+                                        2    GENDER                  Char      8
+                                       10    GUARANTEE_INCOME        Num       8
+                                       11    LOAN_AMOUNT             Num       8
+                                        7    LOAN_APPROVAL_STATUS    Char      2
+                                       12    LOAN_DURATION           Num       8
+                                       13    LOAN_HISTORY            Num       8
+                                        6    LOAN_LOCATION           Char     12
+                                        3    MARITAL_STATUS          Char     12
+                                        4    QUALIFICATION           Char     16
+                                        1    SME_LOAN_ID_NO          Char     12
+
+
+                       Figure number 1 - Univariate Analysis of the categorical variable: GENDER                       2
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              GENDER    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Female          12       17.39            12        17.39
+                              Male            57       82.61            69       100.00
+
+                                                 Frequency Missing = 1
+
+                   Figure number 1 - Univariate Analysis of the categorical variable: MARITAL_STATUS                   3
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          MARITAL_STATUS    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          Married                 48       68.57            48        68.57
+                          Not Married             22       31.43            70       100.00
+
+                   Figure number 2  - Univariate Analysis of the categorical variable: QUALIFICATION                   4
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          QUALIFICATION     Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          Graduate                54       77.14            54        77.14
+                          Under Graduate          16       22.86            70       100.00
+
+                   Figure number 3 - Univariate Analysis of the categorical variable: FAMILY_MEMBERS                   5
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          FAMILY_MEMBERS    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          0                       42       60.00            42        60.00
+                          1                       12       17.14            54        77.14
+                          2                       12       17.14            66        94.29
+                          3+                       4        5.71            70       100.00
+
+                     Figure number 4 - Univariate Analysis of the categorical variable: EMPLOYMENT                     6
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            EMPLOYMENT    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            No                  57       87.69            57        87.69
+                            Yes                  8       12.31            65       100.00
+
+                                                 Frequency Missing = 5
+
+                      Figure number - Univariate Analysis of the categorical variable: EMPLOYMENT                      7
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            EMPLOYMENT    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            No                  57       87.69            57        87.69
+                            Yes                  8       12.31            65       100.00
+
+                                                 Frequency Missing = 5
+
+                    Figure number 5 - Univariate Analysis of the categorical variable: LOAN_HISTORY                    8
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           LOAN_HISTORY    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          13       19.70            13        19.70
+                                      1          53       80.30            66       100.00
+
+                                                 Frequency Missing = 4
+
+                    Figure number 6 - Univariate Analysis of the categorical variable: LOAN_LOCATION                   9
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           LOAN_LOCATION    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           City                   41       58.57            41        58.57
+                           Town                   20       28.57            61        87.14
+                           Village                 9       12.86            70       100.00
+
+                Figure number 7 - Univariate Analysis of the categorical variable: LOAN_APPROVAL_STATUS               10
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                       LOAN_APPROVAL_STATUS    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       N                             28       40.00            28        40.00
+                       Y                             42       60.00            70       100.00
+
+                   Figure number 8 - Univariate Analysis of the continuous variable: CANDIDATE INCOME                 11
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                  The MEANS Procedure
+
+                                         Analysis Variable : CANDIDATE_INCOME
+
+              N    N Miss         Minimum          Maximum            Mean          Median         Std Dev
+             ---------------------------------------------------------------------------------------------
+             70         0    1299.0000000    12841.0000000    4302.6857143    3633.5000000    2449.0048765
+             ---------------------------------------------------------------------------------------------
+
+
+                                                      ----END----
+
+                   Figure number 9 - Univariate Analysis of the continuous variable: GUARANTEE_INCOME                 12
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                  The MEANS Procedure
+
+                                         Analysis Variable : GUARANTEE_INCOME
+
+              N    N Miss         Minimum          Maximum            Mean          Median         Std Dev
+             ---------------------------------------------------------------------------------------------
+             70         0       0.0000000    10968.0000000    1674.8714286    1483.5000000    2073.0967659
+             ---------------------------------------------------------------------------------------------
+
+
+                                                      ----END----
+
+                     Figure number 10- Univariate Analysis of the continuous variable: LOAN_AMOUNT                    13
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : LOAN_AMOUNT
+
+               N    N Miss         Minimum         Maximum            Mean          Median         Std Dev
+              --------------------------------------------------------------------------------------------
+              67         3      17.0000000     349.0000000     136.0149254     120.0000000      67.7295183
+              --------------------------------------------------------------------------------------------
+
+
+                                                      ----END----
+
+                    Figure number 11 - Univariate Analysis of the continuous variable: LOAN_DURATION                  14
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : LOAN_DURATION
+
+               N    N Miss         Minimum         Maximum            Mean          Median         Std Dev
+              --------------------------------------------------------------------------------------------
+              66         4      60.0000000     360.0000000     344.5454545     360.0000000      56.9799376
+              --------------------------------------------------------------------------------------------
+
+
+                                                      ----END----
+
+                      Figure number - Univariate Analysis of the continuous variable: LOAN_HISTORY                    15
+                                                                                  05:02 Thursday, December 3, 2026
+
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : LOAN_HISTORY
+
+               N    N Miss         Minimum         Maximum            Mean          Median         Std Dev
+              --------------------------------------------------------------------------------------------
+              66         4       0.0000000       1.0000000       0.8030303       1.0000000       0.4007569
+              --------------------------------------------------------------------------------------------
+
+
+                                                      ----END----

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-03T05:02:25.508724Z",
+  "_captured_run_id": "r_6db6664a69dd491fbd2011ad9197dd01",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set LIB67389.TRAINING_DS has 70 observations and 13 variables.",
+    "NOTE: The data set LIB67389.TESTING_DS has 15 observations and 13 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

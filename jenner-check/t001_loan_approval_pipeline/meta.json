@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_loan_approval_pipeline",
+  "source_file": "loan approval process.sas",
+  "source_blob_sha": "8f52f556e1e89d1a90f2eae9fcdd06f45fc5d001",
+  "source_commit": "8849532861a0a3c415f8f858bcd848a75639c07d",
+  "notes": "Lines 1-282 of the loan approval script (PROC CONTENTS, FREQ, SGPLOT, MEANS EDA) unmodified; autoexec builds LIB67389.TRAINING_DS (70 rows) and TESTING_DS (15 rows) inline from the repo CSVs."
+}

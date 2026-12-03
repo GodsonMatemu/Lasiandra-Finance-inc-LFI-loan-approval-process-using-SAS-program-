@@ -1,0 +1,435 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          libname LIB67389 ".";
+NOTE: Library LIB67389 assigned path=..
+4
+5          /* sample rows from the repo's LFI Training Data.csv / LFI Test Data.csv */
+6          data LIB67389.TRAINING_DS;
+7           infile datalines dsd truncover;
+8           length SME_LOAN_ID_NO $12 GENDER $8 MARITAL_STATUS $12 QUALIFICATION $16 EMPLOYMENT $4 LOAN_LOCATION $12 LOAN_APPROVAL_STATUS $2 FAMILY_MEMBERS $4;
+9           input SME_LOAN_ID_NO $ GENDER $ MARITAL_STATUS $ FAMILY_MEMBERS $ QUALIFICATION $ EMPLOYMENT $ CANDIDATE_INCOME GUARANTEE_INCOME LOAN_AMOUNT LOAN_DURATION LOAN_HISTORY LOAN_LOCATION $ LOAN_APPROVAL_STATUS $;
+10          datalines;
+81         ;
+82         run;
+NOTE: DATA LIB67389.TRAINING_DS
+
+NOTE: Processing inline DATALINES (70 lines)
+
+NOTE: The data set LIB67389.TRAINING_DS has 70 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+83
+84         data LIB67389.TESTING_DS;
+85          infile datalines dsd truncover;
+86          length SME_LOAN_ID_NO $12 GENDER $8 MARITAL_STATUS $12 QUALIFICATION $16 EMPLOYMENT $4 LOAN_LOCATION $12 LOAN_APPROVAL_STATUS $2 FAMILY_MEMBERS $4;
+87          input SME_LOAN_ID_NO $ GENDER $ MARITAL_STATUS $ FAMILY_MEMBERS $ QUALIFICATION $ EMPLOYMENT $ CANDIDATE_INCOME GUARANTEE_INCOME LOAN_AMOUNT LOAN_DURATION LOAN_HISTORY LOAN_LOCATION $ LOAN_APPROVAL_STATUS $;
+88          datalines;
+104        ;
+105        run;
+NOTE: DATA LIB67389.TESTING_DS
+
+NOTE: Processing inline DATALINES (15 lines)
+
+NOTE: The data set LIB67389.TESTING_DS has 15 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+106
+107        /********************************************
+108        Name of DS: Mr.GODSON SALVATORY MATEMU (TP067389)
+109        Name of SAS program:mydapassigmnemt_tp067389.sas
+110        Description:  Loan approval process prediction
+111        Date first written: Thur,23-June-2022
+112        Date last updated: Thur,7-Aug-2022
+113        Project Folder name: DAP_FT_MAY_2022_TP067389
+114        Permanent Library name:LIB67389
+115        ***********************************************/
+116
+117
+118        TITLE1 'Data dictionary of the dataset - LIB67389.TRAINING_DS';
+119        PROC CONTENTS DATA = LIB67389.TRAINING_DS;
+120        RUN;
+NOTE: PROC CONTENTS data=LIB67389.TRAINING_DS
+
+121
+122
+123        TITLE 'Figure number 1 - Univariate Analysis of the categorical variable: GENDER';
+124
+125        PROC FREQ DATA = LIB67389.TRAINING_DS;
+126
+127        TABLE GENDER;
+128
+129        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+130
+131        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+132
+133        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+134
+135        VBAR GENDER;
+136        TITLE 'Figure number 1 - Univariate Analysis of the categorical variable: GENDER';
+137
+138        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+139
+140
+141
+142
+143
+144        TITLE 'Figure number 1 - Univariate Analysis of the categorical variable: MARITAL_STATUS';
+145
+146        PROC FREQ DATA = LIB67389.TRAINING_DS;
+147
+148        TABLE MARITAL_STATUS;
+149
+150        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+151
+152        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+153
+154        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+155
+156        VBAR MARITAL_STATUS;
+157        TITLE 'Figure number 1 - Univariate Analysis of the categorical variable: MARITAL_STATUS';
+158
+159        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+160
+161
+162
+163        TITLE 'Figure number 2  - Univariate Analysis of the categorical variable: QUALIFICATION';
+164
+165        PROC FREQ DATA = LIB67389.TRAINING_DS;
+166
+167        TABLE QUALIFICATION;
+168
+169        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+170
+171        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+172
+173        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+174
+175        VBAR QUALIFICATION;
+176        TITLE 'Figure number 2 Univariate Analysis of the categorical variable: QUALIFICATION';
+177
+178        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+179
+180        TITLE 'Figure number 3 - Univariate Analysis of the categorical variable: FAMILY_MEMBERS';
+181
+182        PROC FREQ DATA = LIB67389.TRAINING_DS;
+183
+184        TABLE FAMILY_MEMBERS;
+185
+186        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+187
+188        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+189
+190        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+191
+192        VBAR FAMILY_MEMBERS;
+193        TITLE 'Figure number 3- Univariate Analysis of the categorical variable: FAMILY_MEMBERS';
+194
+195        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+196
+197
+198        RUN;
+199
+200        TITLE 'Figure number 4 - Univariate Analysis of the categorical variable: EMPLOYMENT';
+201
+202        PROC FREQ DATA = LIB67389.TRAINING_DS;
+203
+204        TABLE EMPLOYMENT;
+205
+206        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+207
+208        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+209
+210        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+211
+212        VBAR EMPLOYMENT;
+213        TITLE 'Figure number 4 - Univariate Analysis of the categorical variable: EMPLOYMENT';
+214
+215        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+216
+217
+218        TITLE 'Figure number - Univariate Analysis of the categorical variable: EMPLOYMENT';
+219
+220        PROC FREQ DATA = LIB67389.TRAINING_DS;
+221
+222        TABLE EMPLOYMENT;
+223
+224        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+225
+226        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+227
+228        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+229
+230        VBAR EMPLOYMENT;
+231        TITLE 'Figure number Univariate Analysis of the categorical variable: EMPLOYMENT';
+232
+233        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+234
+235
+236        TITLE 'Figure number 5 - Univariate Analysis of the categorical variable: LOAN_HISTORY';
+237
+238        PROC FREQ DATA = LIB67389.TRAINING_DS;
+239
+240        TABLE LOAN_HISTORY;
+241
+242        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+243
+244        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+245
+246        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+247
+248        VBAR LOAN_HISTORY;
+249        TITLE 'Figure number 5 - Univariate Analysis of the categorical variable: LOAN_HISTORY';
+250
+251        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+252
+253
+254
+255        TITLE 'Figure number 6 - Univariate Analysis of the categorical variable: LOAN_LOCATION';
+256
+257        PROC FREQ DATA = LIB67389.TRAINING_DS;
+258
+259        TABLE LOAN_LOCATION;
+260
+261        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+262
+263        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+264
+265        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+266
+267        VBAR LOAN_LOCATION;
+268
+269        TITLE 'Figure number 6- Univariate Analysis of the categorical variable: LOAN_LOCATION';
+270
+271        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+272
+273
+274        TITLE 'Figure number 7 - Univariate Analysis of the categorical variable: LOAN_APPROVAL_STATUS';
+275
+276        PROC FREQ DATA = LIB67389.TRAINING_DS;
+277
+278        TABLE LOAN_APPROVAL_STATUS;
+279
+280        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+281
+282        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+283
+284        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+285
+286        VBAR LOAN_APPROVAL_STATUS;
+287        TITLE 'Figure number 7- Univariate Analysis of the categorical variable: LOAN_APPROVAL_STATUS';
+288
+289        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+290
+291
+292        TITLE 'Figure number 8 - Univariate Analysis of the continuous variable: CANDIDATE INCOME';
+293        FOOTNOTE '----END----';
+294
+295        PROC MEANS DATA = LIB67389.TRAINING_DS N NMISS MIN MAX MEAN MEDIAN STD;
+296
+297        VAR CANDIDATE_INCOME;
+298
+299        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+300
+301        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+302
+303        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+304
+305        HISTOGRAM CANDIDATE_INCOME;
+306
+307        TITLE 'Figure number 8 - Univariate Analysis of the continuous variable: CANDIDATE_INCOME';
+308
+309        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+310
+311        TITLE 'Figure number 9 - Univariate Analysis of the continuous variable: GUARANTEE_INCOME';
+312        FOOTNOTE '----END----';
+313
+314        PROC MEANS DATA = LIB67389.TRAINING_DS N NMISS MIN MAX MEAN MEDIAN STD;
+315
+316        VAR GUARANTEE_INCOME;
+317
+318        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+319
+320        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+321
+322        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+323
+324        HISTOGRAM GUARANTEE_INCOME;
+325
+326        TITLE 'Figure number 9- Univariate Analysis of the continuous variable: GUARANTEE_INCOME';
+327
+328        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+329
+330        TITLE 'Figure number 10- Univariate Analysis of the continuous variable: LOAN_AMOUNT';
+331        FOOTNOTE '----END----';
+332
+333        PROC MEANS DATA = LIB67389.TRAINING_DS N NMISS MIN MAX MEAN MEDIAN STD;
+334
+335        VAR LOAN_AMOUNT;
+336
+337        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+338
+339        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+340
+341        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+342
+343        HISTOGRAM LOAN_AMOUNT;
+344
+345        TITLE 'Figure number 10- Univariate Analysis of the continuous variable: LOAN_AMOUNT';
+346
+347        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+348
+349
+350        TITLE 'Figure number 11 - Univariate Analysis of the continuous variable: LOAN_DURATION';
+351        FOOTNOTE '----END----';
+352
+353        PROC MEANS DATA = LIB67389.TRAINING_DS N NMISS MIN MAX MEAN MEDIAN STD;
+354
+355        VAR LOAN_DURATION;
+356
+357        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+358
+359        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+360
+361        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+362
+363        HISTOGRAM LOAN_DURATION;
+364
+365        TITLE 'Figure number 11- Univariate Analysis of the continuous variable: LOAN_DURATION';
+366
+367        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+368
+369        TITLE 'Figure number - Univariate Analysis of the continuous variable: LOAN_HISTORY';
+370        FOOTNOTE '----END----';
+371
+372        PROC MEANS DATA = LIB67389.TRAINING_DS N NMISS MIN MAX MEAN MEDIAN STD;
+373
+374        VAR LOAN_HISTORY;
+375
+376        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+377
+378        ODS GRAPHICS / RESET WIDTH=4.0 IN HEIGHT=3.0 IN IMAGEMAP;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+379
+380        PROC SGPLOT DATA = LIB67389.TRAINING_DS;
+381
+382        HISTOGRAM LOAN_HISTORY;
+383
+384        TITLE 'Figure number Univariate Analysis of the continuous variable: LOAN_HISTORY';
+385
+386        RUN;
+NOTE: PROC SGPLOT data=LIB67389.TRAINING_DS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+387
+388
